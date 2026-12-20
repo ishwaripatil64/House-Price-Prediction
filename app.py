@@ -3,7 +3,13 @@ import pandas as pd
 import joblib
 
 # Load saved model
-model = joblib.load("house_price_model.pkl")
+import os
+import joblib
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "house_price_model.pkl")
+
+model = joblib.load(model_path)
 
 # App title
 st.title("🏠 House Price Prediction")
